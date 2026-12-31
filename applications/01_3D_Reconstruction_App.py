@@ -36,27 +36,13 @@ class ReconstructionSession:
         self.start_time = datetime.now()
     
     def train(self):
-        """
-        Start NeRF training thread.
-        """
-        try:
-            self.status = 'preprocessing'
-            # Image preprocessing
-            
-            self.status = 'training'
-            # NeRF training loop
-            for step in range(10000):
-                self.progress = (step / 10000) * 100
-                # Training step
-            
-            self.status = 'rendering'
-            # Render final output
-            
-            self.status = 'completed'
-            self.result = f'results/{self.session_id}/'
-        except Exception as e:
-            self.status = 'failed'
-            self.error = str(e)
+        """Mark the session as waiting for a real NeRF training implementation."""
+        self.status = 'not_implemented'
+        self.progress = 0
+        self.error = (
+            'The upload interface is a prototype. Ray sampling, volume rendering '
+            'and model training are not connected yet.'
+        )
 
 @app.route('/')
 def index():
@@ -101,7 +87,7 @@ def upload_images():
     return jsonify({
         'session_id': session_id,
         'num_images': len(image_paths),
-        'message': 'Training started'
+        'message': 'Images uploaded; NeRF training is not implemented yet.'
     })
 
 @app.route('/status/<session_id>')
