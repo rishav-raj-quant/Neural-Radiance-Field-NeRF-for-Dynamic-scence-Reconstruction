@@ -49,7 +49,10 @@ def index():
     """
     Home page.
     """
-    return jsonify({\n        'status': 'prototype',\n        'message': 'Image upload is available; NeRF training and rendering are not implemented.'\n    })
+    return jsonify({
+        'status': 'prototype',
+        'message': 'Image upload is available; NeRF training and rendering are not implemented.'
+    })
 
 @app.route('/upload', methods=['POST'])
 def upload_images():
