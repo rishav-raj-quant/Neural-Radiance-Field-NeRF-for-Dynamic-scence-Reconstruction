@@ -1,4 +1,4 @@
-train.py"""Training script for NeRF models on multi-view datasets."""
+"""Training script scaffold for NeRF models on multi-view datasets."""
 import argparse
 import torch
 import torch.nn as nn
@@ -8,8 +8,8 @@ from pathlib import Path
 import json
 from datetime import datetime
 
-from data_loader import create_dataloader
-from models import NeRF, DynamicNeRF
+from .data_loader import create_dataloader
+from .models import NeRF, DynamicNeRF
 
 
 def parse_args():
