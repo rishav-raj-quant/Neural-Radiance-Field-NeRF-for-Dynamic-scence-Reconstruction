@@ -34,19 +34,11 @@ class Trainer:
         self.loss_fn = nn.MSELoss()
     
     def train_epoch(self, dataloader):
-        """Train for one epoch."""
-        self.model.train()
-        total_loss = 0.0
-        num_batches = 0
-        
-        for batch in dataloader:
-            raise NotImplementedError(
-                "Ray sampling, volume rendering and the NeRF reconstruction loss are not implemented yet."
-            )
-            num_batches += 1
-            
-        return total_loss / max(num_batches, 1)
-    
+        """Training is unavailable until ray sampling and volume rendering are implemented."""
+        raise NotImplementedError(
+            "Ray sampling, volume rendering and the NeRF reconstruction loss are not implemented yet."
+        )
+
     def save_checkpoint(self, path, epoch):
         """Save model checkpoint."""
         Path(path).parent.mkdir(parents=True, exist_ok=True)
