@@ -40,8 +40,9 @@ class Trainer:
         num_batches = 0
         
         for batch in dataloader:
-            # Placeholder training loop
-            # In production, implement ray marching and volume rendering
+            raise NotImplementedError(
+                "Ray sampling, volume rendering and the NeRF reconstruction loss are not implemented yet."
+            )
             num_batches += 1
             
         return total_loss / max(num_batches, 1)
