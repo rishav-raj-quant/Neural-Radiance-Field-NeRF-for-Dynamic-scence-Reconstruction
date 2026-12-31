@@ -1,63 +1,49 @@
-# Neural-Radiance-Field-NeRF-for-Dynamic-scence-Reconstruction
-Real Time Neural Radiance Field(NeRF) for Dynamic scence Reconstruction on Edge GPUs.
+# NeRF Model Architecture and Training Scaffold
 
+This repository contains PyTorch implementations of a basic NeRF MLP and a DynamicNeRF-style deformation head. It is an early architecture and learning project, not a completed real-time reconstruction system.
 
+## What is implemented
 
-Real-Time Neural Radiance Field (NeRF) for Dynamic Scene Reconstruction on Edge GPUs
+- Positional encoding for 3D positions, view directions and time.
+- A static NeRF MLP that predicts RGB values and density from position and viewing direction.
+- A DynamicNeRF wrapper that predicts a 3D deformation vector from position and time.
+- A small Flask upload/session interface.
+- Unit tests for model output shapes and ranges.
 
-A research-driven engineering project focused on bringing Neural Radiance Fields (NeRF) to life — in **real time**, on **edge GPUs**, and in **dynamic, changing environments**.
+## What is not implemented yet
 
-This project tackles the key challenge: NeRFs are powerful, but they’re heavy. So how do we run them fast enough — and smart enough — on devices with limited computing power like Jetson Nano, Xavier, or mobile GPUs?
+- The dataset loader for LLFF or Blender scenes. The current loader raises NotImplementedError rather than returning dummy random images.
+- Camera-ray generation, ray sampling and volume rendering.
+- The NeRF reconstruction loss and optimizer step. The trainer raises NotImplementedError until these parts are added.
+- A rendering pipeline that applies the predicted deformation to scene samples.
+- Quantization, hash-grid encoding, TensorRT export or Jetson deployment.
+- Measured FPS, PSNR, memory or temporal-consistency results.
 
----
+The Flask app accepts image uploads for a UI experiment, but it does not train a NeRF or generate a reconstruction.
 
-What is this project about?
+## Install
 
-Traditional NeRFs are great at capturing beautiful 3D reconstructions from static scenes using just a few camera views. But most of them need powerful GPUs and take minutes to hours to render. That’s fine for research or offline rendering, but it doesn’t cut it when you're building **real-world, real-time applications** like:
+Python 3.8+ and PyTorch are required. Create a virtual environment and install the package with its development dependencies:
 
-- AR/VR apps on mobile or wearables
-- Real-time scene understanding in robotics
-- Smart surveillance with 3D modeling
-- Real-time simulation for edge-based metaverse tools
+    python -m venv .venv
+    pip install -e ".[dev]"
 
-This project is my attempt to re-engineer NeRF — optimizing it to **reconstruct dynamic scenes on the fly** using lightweight models that run on **edge GPUs** in **real time**.
+## Run the model tests
 
----
+    pytest tests/ -q
 
-Key Objectives
+The tests check tensor shapes and output ranges. They do not demonstrate scene reconstruction quality.
 
-- 🧠 Rebuild NeRF for **speed and adaptability**
-- 🔁 Extend it to work on **dynamic (non-static) scenes**
-- ⚡ Optimize for **real-time inference** on edge devices (like NVIDIA Jetson)
-- 📦 Keep memory and compute usage as low as possible
-- 🤖 Enable seamless integration with real-time sensors (like RGB-D or stereo cams)
+## Training status
 
----
+The training entry point is present as a scaffold, but it intentionally stops with NotImplementedError because ray sampling, volume rendering and the reconstruction loss are not implemented. Do not interpret a checkpoint or zero-loss log from an earlier version as a trained NeRF model.
 
-What Makes This Different?
+## Next steps
 
-✅ Most NeRFs assume the world doesn’t move — this one doesn’t  
-✅ Most require cloud GPUs — this runs **on-device**  
-✅ Most are slow — this is built to be **real-time**  
-✅ Most models are bulky — this project **compresses and quantizes**
+1. Add a real LLFF or Blender dataset reader.
+2. Implement camera-ray generation and stratified sampling.
+3. Add volume rendering and a photometric reconstruction loss.
+4. Train on a small static scene and record a reproducible PSNR result.
+5. Add a separate dynamic-scene experiment before making edge-device claims.
 
----
-
-## 🔬 Core Techniques & Architecture
-
-This system borrows ideas from several cutting-edge NeRF variants, including:
-
-| Variant          | Used For |
-|------------------|----------|
-| Instant-NGP      | Lightning-fast NeRF backbone with hash encodings  
-| KiloNeRF         | Neural network field splitting for speed on parallel devices  
-| DynamicNeRF      | Scene modeling with temporal dynamics  
-| FastNeRF         | For efficient forward rendering and precomputation  
-| NeRF-Tex, NeRFies | For scene realism and motion modeling  
-
-These techniques are merged, trimmed, and adapted to fit within the compute envelope of an edge GPU while still reconstructing scenes with acceptable fidelity.
-
----
-
-High-Level Architecture
-
+This repository is a work in progress. No real-time or edge-GPU performance is claimed.
