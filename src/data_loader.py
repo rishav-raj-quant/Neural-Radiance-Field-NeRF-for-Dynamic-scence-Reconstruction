@@ -33,25 +33,14 @@ class MultiViewDataset(Dataset):
         self.downsample = downsample
         self.hold_every = hold_every
         
-        # Load images and poses
+        # Dataset readers are not implemented yet. Fail clearly instead of returning random images.
         self.images, self.poses, self.intrinsics = self._load_data()
     
     def _load_data(self) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         """Load images, poses, and camera intrinsics."""
-        # Placeholder: in production, load from disk
-        # For now, return dummy data for testing
-        num_images = 50
-        h, w = 256, 256
-        
-        images = torch.randn(num_images, h, w, 3)  # RGB images [0, 1]
-        poses = torch.eye(4).unsqueeze(0).repeat(num_images, 1, 1)  # Identity poses
-        intrinsics = torch.tensor([
-            [w / 2, 0, w / 2],
-            [0, h / 2, h / 2],
-            [0, 0, 1],
-        ], dtype=torch.float32)
-        
-        return images, poses, intrinsics
+        raise NotImplementedError(
+            "LLFF/Blender dataset loading is not implemented. Add a dataset reader before training."
+        )
     
     def __len__(self) -> int:
         return len(self.images)
