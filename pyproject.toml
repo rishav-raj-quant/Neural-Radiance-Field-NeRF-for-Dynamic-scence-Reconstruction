@@ -68,7 +68,7 @@ full = [
 [project.urls]
 Homepage = "https://github.com/rishav-raj-quant/Neural-Radiance-Field-NeRF-for-Dynamic-scence-Reconstruction"
 Repository = "https://github.com/rishav-raj-quant/Neural-Radiance-Field-NeRF-for-Dynamic-scence-Reconstruction"
-Issues = "https://github.com/Rishav-raj-github/Neural-Radiance-Field-NeRF-for-Dynamic-scence-Reconstruction/issues"
+Issues = "https://github.com/rishav-raj-quant/Neural-Radiance-Field-NeRF-for-Dynamic-scence-Reconstruction/issues"
 
 [tool.black]
 line-length = 100
