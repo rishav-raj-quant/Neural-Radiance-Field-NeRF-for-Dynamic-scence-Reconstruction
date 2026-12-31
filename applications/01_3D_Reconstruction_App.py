@@ -9,7 +9,7 @@ Author: Rishav Raj
 
 import flask
 import numpy as np
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, request, jsonify
 from werkzeug.utils import secure_filename
 import os
 import threading
@@ -49,7 +49,7 @@ def index():
     """
     Home page.
     """
-    return render_template('index.html')
+    return jsonify({\n        'status': 'prototype',\n        'message': 'Image upload is available; NeRF training and rendering are not implemented.'\n    })
 
 @app.route('/upload', methods=['POST'])
 def upload_images():
