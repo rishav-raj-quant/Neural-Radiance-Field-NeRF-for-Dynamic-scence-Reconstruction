@@ -1,77 +1,25 @@
-# Neural Radiance Field (NeRF) - Documentation
+# NeRF Project Notes
 
-Welcome to the documentation for Real-Time Neural Radiance Field (NeRF) for Dynamic Scene Reconstruction on Edge GPUs.
+This page describes the files currently present in the repository.
 
-## Overview
+## Start here
 
-This project brings Neural Radiance Fields to edge devices, enabling real-time 3D scene reconstruction on hardware like NVIDIA Jetson.
+- README.md — current scope and limitations.
+- INSTALL.md — supported development setup.
+- EXPERIMENTS_RESULTS.md — why earlier performance figures are not reported.
 
-## Documentation Structure
+## Source code
 
-### Getting Started
-- [Installation Guide](../INSTALL.md) - Complete setup instructions
-- [Configuration Guide](configuration.md) - Configure your NeRF setup
-- [Quick Start Tutorial](quickstart.md) - Get up and running quickly
+- src/models/nerf.py — positional encoding, static NeRF MLP and DynamicNeRF-style deformation head.
+- src/data_loader.py — dataset-loader interface; LLFF/Blender loading is not implemented.
+- src/train.py — trainer scaffold; ray sampling and volume rendering are not implemented.
+- applications/01_3D_Reconstruction_App.py — image-upload/session interface; it does not run model training.
 
-### Core Concepts
-- [Architecture Overview](architecture.md) - System design and components
-- [Neural Radiance Fields](nerf-basics.md) - Understanding NeRF fundamentals
-- [Dynamic Scene Handling](dynamic-scenes.md) - Temporal modeling approach
-- [Edge Optimization](edge-optimization.md) - Making NeRF fast on edge devices
+## Tests
 
-### API Reference
-- [Core API](api/core.md) - Main API functions
-- [Model API](api/models.md) - Model architectures
-- [Training API](api/training.md) - Training utilities
-- [Rendering API](api/rendering.md) - Rendering functions
+- tests/test_nerf_model.py — checks output shapes and ranges for the current model classes.
+- tests/run_tests.sh — runs the current pytest suite.
 
-### Tutorials
-- [Training Your First NeRF](tutorials/first-training.md)
-- [Real-time Rendering](tutorials/realtime-rendering.md)
-- [Deploying on Jetson](tutorials/jetson-deployment.md)
-- [Custom Scenes](tutorials/custom-scenes.md)
+## Project status
 
-### Performance
-- [Benchmarks](benchmarks.md) - Performance metrics
-- [Optimization Guide](optimization.md) - Tips for better performance
-- [Profiling](profiling.md) - Analyzing bottlenecks
-
-### Advanced Topics
-- [Multi-GPU Training](advanced/multi-gpu.md)
-- [Custom Network Architectures](advanced/custom-networks.md)
-- [Advanced Rendering Techniques](advanced/rendering.md)
-- [Research Extensions](advanced/research.md)
-
-### Development
-- [Contributing Guidelines](../SECURITY.md#contributing)
-- [Development Setup](development.md)
-- [Testing Guide](testing.md)
-- [Code Style Guide](code-style.md)
-
-## Quick Links
-
-- **Repository**: [GitHub](https://github.com/Rishav-raj-github/Neural-Radiance-Field-NeRF-for-Dynamic-scence-Reconstruction)
-- **Issues**: [Bug Reports & Feature Requests](https://github.com/Rishav-raj-github/Neural-Radiance-Field-NeRF-for-Dynamic-scence-Reconstruction/issues)
-- **Changelog**: [Version History](../CHANGELOG.md)
-- **License**: [MIT License](../LICENSE)
-
-## Need Help?
-
-If you have questions or run into issues:
-
-1. Check the [Installation Guide](../INSTALL.md) for setup help
-2. Read the [Troubleshooting Guide](troubleshooting.md)
-3. Search existing [GitHub Issues](https://github.com/Rishav-raj-github/Neural-Radiance-Field-NeRF-for-Dynamic-scence-Reconstruction/issues)
-4. Open a new issue if needed
-
-## Project Status
-
-- **Version**: 0.1.0 (Alpha)
-- **Status**: Active Development
-- **Python**: 3.8+
-- **GPU**: CUDA 11.8+
-- **Edge Devices**: Jetson Nano, Xavier, Orin
-
----
-
-*Last updated: October 9, 2025*
+The model architecture is an experiment. Dataset loading, rendering, training and edge-device deployment remain future work. No FPS, PSNR or memory benchmark is currently verified.
